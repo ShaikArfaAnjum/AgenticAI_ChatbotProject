@@ -1,5 +1,5 @@
 import streamlit as st
-from chatbot import get_response
+from chatbot import get_response_stream
 
 st.set_page_config(page_title="Gemini AI", page_icon="✨")
 
@@ -83,8 +83,9 @@ if "messages" not in st.session_state:
     st.session_state.messages = []
 
 # Chat box
-with st.container(height=340, border=True):
+chat_box = st.container(height=340, border=True)
 
+with chat_box:
     if not st.session_state.messages:
         st.markdown(
             "<p style='text-align:center;color:#A5B4FC;"
@@ -117,19 +118,26 @@ with st.form("chat_form", clear_on_submit=True):
         send = st.form_submit_button("Send", use_container_width=True)
 
 if send and prompt.strip():
-    st.session_state.messages.append(
-        {"role": "user", "content": prompt}
-    )
+    user_text = prompt.strip()
+    st.session_state.messages.append({"role": "user", "content": user_text})
 
-    with st.spinner("Gemini is thinking..."):
-        response = get_response(prompt)
+    with chat_box:
+        with st.spinner("Gemini is thinking..."):
+            stream_placeholder = st.empty()
+            full_reply = ""
+            for chunk in get_response_stream(user_text):
+                full_reply += chunk
+                stream_placeholder.markdown(
+                    f'<div class="bot">✨ {full_reply}</div>',
+                    unsafe_allow_html=True
+                )
 
-    st.session_state.messages.append(
-        {"role": "assistant", "content": response}
-    )
+    st.session_state.messages.append({"role": "assistant", "content": full_reply})
     st.rerun()
 
 # New Chat button
 if st.button("＋ New Chat"):
     st.session_state.messages = []
     st.rerun()
+
+
