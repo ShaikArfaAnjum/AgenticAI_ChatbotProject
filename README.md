@@ -1,16 +1,3 @@
-# ✨ Gemini AI Chatbot
-
-\<h1 align="center">✨ Gemini AI Chatbot\</h1>
-
-\<h3 align="center">Your Intelligent AI Assistant, Powered by Google Gemini\</h3>
-
-\<p align="center">   A modern, interactive AI chatbot built using Python, Streamlit, and Google's Gemini API.   \<br/>   Ask questions, explore ideas, and experience AI through a beautiful dark-themed interface. \</p>
-
-\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge\&logo=python\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Streamlit-Framework-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white](https://img.shields.io/badge/Streamlit-Framework-FF4B4B?style=for-the-badge\&logo=streamlit\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Google-Gemini_AI-4285F4?style=for-the-badge&logo=google&logoColor=white](https://img.shields.io/badge/Google-Gemini_AI-4285F4?style=for-the-badge\&logo=google\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Status-Active-success?style=for-the-badge](https://img.shields.io/badge/Status-Active-success?style=for-the-badge)" /> \</p>
-
----
-
-## 🌟 About The Project
 
 **Gemini AI Chatbot** is a web-based conversational AI application that allows users to interact with Google's Gemini AI model through a simple and elegant chat interface.
 
