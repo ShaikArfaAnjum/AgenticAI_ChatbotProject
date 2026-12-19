@@ -1,4 +1,3 @@
-
 import streamlit as st
 from chatbot import get_response
 
@@ -13,8 +12,8 @@ st.markdown("""
 header, footer {visibility: hidden;}
 
 .block-container {
-    max-width: 760px;
-    padding: 0 20px;
+    max-width: 900px;
+    padding: 1.5rem 25px;
     margin: auto;
 }
 
@@ -28,16 +27,9 @@ header, footer {visibility: hidden;}
 .title h2 {font-size: 25px; margin: 0; color: white;}
 .title p {font-size: 13px; margin: 5px 0 0; color: #ddd;}
 
-.chat-box {
-    background: #151B29;
-    border: 1px solid #30394B;
-    border-radius: 14px;
-    padding: 18px;
-    min-height: 230px;
-    margin-bottom: 14px;
-}
 .user {
     background: #3730A3;
+    color: white;
     padding: 11px 14px;
     border-radius: 12px;
     margin: 10px 0 10px auto;
@@ -47,12 +39,20 @@ header, footer {visibility: hidden;}
 }
 .bot {
     background: #252E40;
+    color: white;
     padding: 11px 14px;
     border-radius: 12px;
     margin: 10px 0;
     max-width: 85%;
     font-size: 15px;
 }
+
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: #151B29;
+    border: 1px solid #30394B;
+    border-radius: 14px;
+}
+
 .stTextInput input {
     background: #151B29;
     color: white;
@@ -82,35 +82,37 @@ st.markdown("""
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
-st.markdown('<div class="chat-box">', unsafe_allow_html=True)
+# Chat box
+with st.container(height=340, border=True):
 
-if not st.session_state.messages:
-    st.markdown(
-        "<p style='text-align:center;color:#A5B4FC;"
-        "padding:65px 0;font-size:18px;'>"
-        "How can I help you today? ✨</p>",
-        unsafe_allow_html=True
-    )
+    if not st.session_state.messages:
+        st.markdown(
+            "<p style='text-align:center;color:#A5B4FC;"
+            "padding:65px 0;font-size:18px;'>"
+            "How can I help you today? ✨</p>",
+            unsafe_allow_html=True
+        )
 
-for msg in st.session_state.messages:
-    cls = "user" if msg["role"] == "user" else "bot"
-    icon = "👤" if cls == "user" else "✨"
-    st.markdown(
-        f'<div class="{cls}">{icon} {msg["content"]}</div>',
-        unsafe_allow_html=True
-    )
+    for msg in st.session_state.messages:
+        cls = "user" if msg["role"] == "user" else "bot"
+        icon = "👤" if cls == "user" else "✨"
 
-st.markdown('</div>', unsafe_allow_html=True)
+        st.markdown(
+            f'<div class="{cls}">{icon} {msg["content"]}</div>',
+            unsafe_allow_html=True
+        )
 
 # Input section
 with st.form("chat_form", clear_on_submit=True):
     col1, col2 = st.columns([5, 1])
+
     with col1:
         prompt = st.text_input(
             "Message",
             placeholder="Type your message...",
             label_visibility="collapsed"
         )
+
     with col2:
         send = st.form_submit_button("Send", use_container_width=True)
 
@@ -127,6 +129,7 @@ if send and prompt.strip():
     )
     st.rerun()
 
+# New Chat button
 if st.button("＋ New Chat"):
     st.session_state.messages = []
     st.rerun()
